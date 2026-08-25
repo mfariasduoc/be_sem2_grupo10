@@ -34,18 +34,24 @@ Guía Rápida de Ejecución
 
  Paso 1: Limpiar la carpeta del proyecto
 .\mvnw clean compile -U
+
 Paso 2: Levantar base de datos en docker
 docker compose up -d
+
 Paso 3: Inicializar la aplicación
 .\mvnw spring-boot:run 
+
 Paso 4: Iniciar el servidor mysql
 docker exec -it batch-mysql mysql -u root -proot batch_db
+
 Paso 5: Ejecutar los comandos de consultas
 SELECT * FROM transacciones_procesadas; 
 SELECT * FROM intereses_procesados; 
 SELECT * FROM cuentas_anuales_procesadas;
+
 Paso 6: Salir de las consultas
 EXIT;
+
 Características Técnicas
 •	Escalamiento: Procesamiento paralelo en 3 hilos (TaskExecutor) con tamaño de chunk(5).
 •	Tolerancia a Fallos: Omisión y reintentos mediante FileVerificationSkipper e InvalidDataException.
