@@ -45,9 +45,13 @@ Paso 4: Iniciar el servidor mysql
 docker exec -it batch-mysql mysql -u root -proot batch_db
 
 Paso 5: Ejecutar los comandos de consultas
+
 SELECT * FROM transacciones_procesadas; 
+
 SELECT * FROM intereses_procesados; 
+
 SELECT * FROM cuentas_anuales_procesadas;
+
 
 Paso 6: Salir de las consultas
 EXIT;
